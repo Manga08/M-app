@@ -7,7 +7,9 @@ describe("finance icon catalog", () => {
     expect(suggestFinanceIcon("Pago mensual Spotify")).toBe("brand:spotify");
     expect(suggestFinanceIcon("Pedido en Uber Eats")).toBe("brand:uber-eats");
     expect(normalizeFinanceIcon("brand:spotify")).toBe("brand:spotify");
-    expect(financeIconCatalog.filter((icon) => icon.kind === "brand")).toHaveLength(162);
+    expect(normalizeFinanceIcon("zoo")).toBe("zoo");
+    expect(normalizeFinanceIcon("brand:farmatodo")).toBe("brand:farmatodo");
+    expect(financeIconCatalog.filter((icon) => icon.kind === "brand")).toHaveLength(163);
   });
 
   it("recognizes bundled AI brands and Colombian commerce", () => {
@@ -16,6 +18,7 @@ describe("finance icon catalog", () => {
     expect(suggestFinanceIcon("OpenCode")).toBe("brand:opencode");
     expect(suggestFinanceIcon("Domicilio Rappi")).toBe("brand:rappi");
     expect(suggestFinanceIcon("Compra Mercado Libre")).toBe("brand:mercado-libre");
+    expect(suggestFinanceIcon("Polvos hidratantes Farmatodo")).toBe("brand:farmatodo");
     expect(suggestFinanceIcon("Vuelo Avianca")).toBe("brand:avianca");
     expect(suggestFinanceIcon("Espacio Google")).toBe("brand:google");
     expect(suggestFinanceIcon("Suscripción Google One")).toBe("brand:google-one");
